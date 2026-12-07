@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sulat</title>
+<style>
+  body { font: 15px/1.5 system-ui, -apple-system, sans-serif; color: #222; background: #fafafa; margin: 0; }
+  main { max-width: 640px; margin: 40px auto; padding: 0 16px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p { margin: 0 0 20px; color: #666; }
+  .row { display: flex; gap: 24px; flex-wrap: wrap; }
+  canvas#pad { width: 280px; height: 280px; background: #fff; border: 1px solid #ccc; border-radius: 6px; touch-action: none; cursor: crosshair; }
+  button { margin-top: 8px; font: inherit; padding: 6px 14px; border: 1px solid #ccc; background: #fff; border-radius: 6px; cursor: pointer; }
+  button:hover { background: #f0f0f0; }
+  .side { flex: 1; min-width: 220px; }
+  #guess { font-size: 64px; font-weight: 600; line-height: 1; }
+  #sure { color: #666; margin-bottom: 16px; }
+  .bar { display: flex; align-items: center; gap: 8px; height: 20px; font-variant-numeric: tabular-nums; }
+  .bar span { width: 12px; }
+  .bar div { height: 10px; background: #ddd; border-radius: 2px; }
+  .bar.top div { background: #222; }
+  .bar em { font-style: normal; color: #666; font-size: 13px; }
+  .seen { margin-top: 16px; font-size: 13px; color: #666; }
+  canvas#small { width: 56px; height: 56px; image-rendering: pixelated; border: 1px solid #ccc; display: block; margin-top: 4px; }
+  footer { margin-top: 32px; font-size: 13px; color: #999; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sulat</h1>
+  <p>Draw a digit from 0 to 9. A tiny neural network guesses it, right here in your browser.</p>
+  <div class="row">
+    <div>
+      <canvas id="pad" width="280" height="280"></canvas><br>
+      <button id="clear">Clear</button>
+    </div>
+    <div class="side">
+      <div id="guess">?</div>
+      <div id="sure">Waiting for a drawing</div>
+      <div id="bars"></div>
+      <div class="seen">What the model sees (28×28)<canvas id="small" width="28" height="28"></canvas></div>
+    </div>
+  </div>
+  <footer>Trained on MNIST. 9,098 weights, <span id="acc"></span> on the test set. <a href="https://github.com/RynLarps/sulat">Source</a></footer>
+</main>
+<script src="net.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
